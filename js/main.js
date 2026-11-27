@@ -1,0 +1,153 @@
+const PROJECT_DATA = {
+  ecommerce: {
+    kicker: 'Notion Subpage · Project Summary',
+    title: 'End-to-End E-Commerce Medallion ETL Pipeline',
+    html: `
+      <p><strong>Tech Stack:</strong> PySpark, Delta Lake, Databricks, SQL, AI/BI Dashboards.</p>
+      <h4>Architecture Overview</h4>
+      <ul>
+        <li><strong>Medallion Lakehouse:</strong> Ingested and processed <strong>1.5M+ raw records</strong> across 9 e-commerce datasets into Bronze, Silver, and Gold Delta tables.</li>
+        <li><strong>Data Quality:</strong> Reduced geolocation data volume by <strong>98.1%</strong> and implemented quarantine protocols to isolate invalid records.</li>
+        <li><strong>Analytics Serving:</strong> Modeled Gold-layer tables (<strong>112K order facts, 99K customers</strong>) powering a Databricks AI/BI dashboard tracking <strong>$15.4M GMV</strong> and 96K delivered orders.</li>
+      </ul>
+      <p style="margin-top:14px;"><a href="https://github.com/Shaik-Zahid-Hussain/ecommerce-medallion-etl-databricks" target="_blank" rel="noopener noreferrer" class="notion-link">Open GitHub Repository &rarr;</a></p>
+    `
+  },
+  telecom: {
+    kicker: 'Notion Subpage · Project Summary',
+    title: 'Telecom Churn Prediction & GenAI Retention Lakehouse',
+    html: `
+      <p><strong>Tech Stack:</strong> Databricks Workflows, PySpark, Delta Lake, Scikit-Learn, Meta Llama 3.1 8B Instruct.</p>
+      <h4>Architecture Overview</h4>
+      <ul>
+        <li><strong>Automated Pipeline:</strong> Orchestrated an end-to-end Ingestion → ML → GenAI workflow processing customer telemetry data.</li>
+        <li><strong>Churn Modeling:</strong> Trained a Random Forest classifier on Gold-layer ML tables achieving <strong>79.2% accuracy</strong> and <strong>0.836 ROC-AUC</strong>.</li>
+        <li><strong>GenAI Retention:</strong> Integrated Meta Llama 3.1 8B Instruct via Databricks <code>ai_query()</code> to generate tailored retention offers for high-risk customers.</li>
+      </ul>
+      <p style="margin-top:14px;"><a href="https://github.com/Shaik-Zahid-Hussain/telecom-churn-genai-lakehouse" target="_blank" rel="noopener noreferrer" class="notion-link">Open GitHub Repository &rarr;</a></p>
+    `
+  },
+  retail: {
+    kicker: 'Notion Subpage · Project Summary',
+    title: 'Purchase Pattern Analytics (Retail Data Analysis)',
+    html: `
+      <p><strong>Tech Stack:</strong> Python (Pandas), SQL, RFM Segmentation, Power BI.</p>
+      <h4>Architecture Overview</h4>
+      <ul>
+        <li><strong>Data Cleaning:</strong> Processed <strong>541K+ retail transactions</strong> (19K orders, 4K customers) and removed 24K invalid records (cancellations, zero prices, duplicates).</li>
+        <li><strong>RFM Segmentation:</strong> Identified <strong>775 Champion customers (17.9%)</strong> driving <strong>62.1% of total revenue</strong>.</li>
+        <li><strong>BI Reporting:</strong> Built a Power BI dashboard highlighting geographic revenue distribution (UK: 84.8%) to guide regional marketing.</li>
+      </ul>
+      <p style="margin-top:14px;"><a href="https://github.com/Shaik-Zahid-Hussain/purchase-pattern-analytics" target="_blank" rel="noopener noreferrer" class="notion-link">Open GitHub Repository &rarr;</a></p>
+    `
+  },
+  resume: {
+    kicker: 'Resume Summary',
+    title: 'Shaik Zahid Hussain — Data Engineer',
+    html: `
+      <p><strong>Location:</strong> Rayachoty, AP / Bangalore, Karnataka · <strong>Phone:</strong> +91 7569548494 · <strong>Email:</strong> shaikzahidhussain6@gmail.com</p>
+      <h4>Experience</h4>
+      <ul>
+        <li><strong>Data Engineer Intern · Weintern Pvt Ltd</strong> (July 2026 – September 2026): Built 5 daily PySpark/Databricks ETL pipelines (-40% prep time) and cut SQL query latency from 12s to 2s.</li>
+        <li><strong>Data Analyst Consultant Intern · Rubixe - AI Solutions Company</strong> (Dec 2025 – May 2026): Automated daily Python/SQL ingestion (3 hrs → 20 mins) and deployed 3+ Power BI dashboards (-60% reporting time).</li>
+      </ul>
+      <h4>Education</h4>
+      <ul>
+        <li><strong>B.Tech in Computer Science &amp; Engineering (CSE)</strong> · Sri Sai Institute of Technology and Science (JNTUA), 2021–2026 (CGPA: 7.28).</li>
+      </ul>
+    `
+  }
+};
+
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalKicker = document.getElementById('modalKicker');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+const modalCloseBtn = document.getElementById('modalCloseBtn');
+const toastEl = document.getElementById('toast');
+const openResumeBtn = document.getElementById('openResumeBtn');
+const copyEmailBtn = document.getElementById('copyEmailBtn');
+
+let toastTimer = null;
+function showToast(message) {
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove('show');
+  }, 2400);
+}
+
+function openModal(key) {
+  const data = PROJECT_DATA[key];
+  if (!data) return;
+  modalKicker.textContent = data.kicker;
+  modalTitle.textContent = data.title;
+  modalBody.innerHTML = data.html;
+  modalBackdrop.classList.add('open');
+}
+
+function closeModal() {
+  modalBackdrop.classList.remove('open');
+}
+
+document.querySelectorAll('[data-project]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    openModal(btn.getAttribute('data-project'));
+  });
+});
+
+    modalCloseBtn.addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', (e) => {
+  if (e.target === modalBackdrop) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) {
+    closeModal();
+  }
+});
+
+document.querySelectorAll('[data-social]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const platform = btn.getAttribute('data-social');
+    showToast(`Replace with your ${platform} profile URL in the HTML`);
+  });
+});
+
+copyEmailBtn.addEventListener('click', () => {
+  const sampleEmail = 'shaikzahidhussain6@gmail.com';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(sampleEmail).then(() => {
+      showToast(`Copied ${sampleEmail}`);
+    }).catch(() => {
+      showToast(`Update email in HTML (${sampleEmail})`);
+    });
+  } else {
+    const temp = document.createElement('textarea');
+    temp.value = sampleEmail;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    showToast(`Copied ${sampleEmail}`);
+  }
+});
+
+const sections = Array.from(document.querySelectorAll('section[id], footer[id]'));
+const ticks = Array.from(document.querySelectorAll('.toc-tick'));
+
+function updateActiveTick() {
+  const scrollY = window.scrollY + 180;
+  let currentId = sections[0]?.id || 'intro';
+  for (const sec of sections) {
+    if (sec.offsetTop <= scrollY) {
+      currentId = sec.id;
+    }
+  }
+  ticks.forEach((tick) => {
+    tick.classList.toggle('active', tick.getAttribute('data-section') === currentId);
+  });
+}
+
+window.addEventListener('scroll', updateActiveTick, { passive: true });
+updateActiveTick();
