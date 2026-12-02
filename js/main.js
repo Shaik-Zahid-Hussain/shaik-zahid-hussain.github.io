@@ -45,7 +45,7 @@ const PROJECT_DATA = {
     kicker: 'Resume Summary',
     title: 'Shaik Zahid Hussain — Data Engineer',
     html: `
-      <p><strong>Location:</strong> Rayachoty, AP / Bangalore, Karnataka · <strong>Phone:</strong> +91 7569548494 · <strong>Email:</strong> shaikzahidhussain6@gmail.com</p>
+      <p><strong>Location:</strong> Rayachoty, AP / Bangalore, Karnataka · <strong>Phone:</strong> +91 7569548494 · <strong>Email:</strong> <a href="mailto:shaikzahidhussain6@gmail.com" target="_blank" rel="noopener noreferrer" class="notion-link">shaikzahidhussain6@gmail.com</a></p>
       <h4>Experience</h4>
       <ul>
         <li><strong>Data Engineer Intern · Weintern Pvt Ltd</strong> (July 2026 – September 2026): Built 5 daily PySpark/Databricks ETL pipelines (-40% prep time) and cut SQL query latency from 12s to 2s.</li>
@@ -64,9 +64,27 @@ const modalKicker = document.getElementById('modalKicker');
 const modalTitle = document.getElementById('modalTitle');
 const modalBody = document.getElementById('modalBody');
 const modalCloseBtn = document.getElementById('modalCloseBtn');
+const imageViewer = document.getElementById('imageViewer');
+const imageViewerContent = document.getElementById('imageViewerContent');
+const imageViewerTitle = document.getElementById('imageViewerTitle');
+const imageViewerClose = document.getElementById('imageViewerClose');
+const imageViewerZoomLevel = document.getElementById('imageViewerZoomLevel');
 const toastEl = document.getElementById('toast');
 const openResumeBtn = document.getElementById('openResumeBtn');
-const copyEmailBtn = document.getElementById('copyEmailBtn');
+
+const viewerImages = Array.from(document.querySelectorAll('.diagram-card svg, .diagram-card img, .tech-logo'));
+let activeImageIndex = -1;
+let imageZoom = 1;
+let imageViewerPreviousFocus = null;
+
+viewerImages.forEach((image) => {
+  const imageTitle = image.closest('.project-row')?.querySelector('.project-title')?.textContent.trim()
+    || image.closest('.tech-item')?.querySelector('.tech-label')?.textContent.trim()
+    || 'Project';
+  image.setAttribute('role', 'button');
+  image.setAttribute('tabindex', '0');
+  image.setAttribute('aria-label', `Open ${imageTitle} ${image.matches('.tech-logo') ? 'logo' : 'diagram'}`);
+});
 
 let toastTimer = null;
 function showToast(message) {
@@ -91,17 +109,99 @@ function closeModal() {
   modalBackdrop.classList.remove('open');
 }
 
+function updateImageViewer() {
+  const image = viewerImages[activeImageIndex];
+  if (!image) return;
+
+  const imageTitle = image.closest('.project-row')?.querySelector('.project-title')?.textContent.trim()
+    || image.closest('.tech-item')?.querySelector('.tech-label')?.textContent.trim()
+    || 'Project image';
+  const isTechLogo = image.matches('.tech-logo');
+  const preview = image.cloneNode(true);
+  preview.classList.add('image-viewer-media');
+  preview.classList.toggle('image-viewer-logo', isTechLogo);
+  preview.setAttribute('aria-label', `${imageTitle} ${isTechLogo ? 'logo' : 'diagram'}`);
+  preview.style.transform = `scale(${imageZoom})`;
+  imageViewerContent.replaceChildren(preview);
+  imageViewerTitle.textContent = imageTitle;
+  imageViewerZoomLevel.textContent = `${Math.round(imageZoom * 100)}%`;
+}
+
+function openImageViewer(index) {
+  activeImageIndex = index;
+  imageZoom = 1;
+  imageViewerPreviousFocus = document.activeElement;
+  updateImageViewer();
+  imageViewer.classList.add('open');
+  imageViewer.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('image-viewer-open');
+  imageViewerClose.focus();
+}
+
+function closeImageViewer() {
+  imageViewer.classList.remove('open');
+  imageViewer.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('image-viewer-open');
+  imageViewerContent.replaceChildren();
+  imageViewerPreviousFocus?.focus();
+}
+
+function moveImageViewer(step) {
+  activeImageIndex = (activeImageIndex + step + viewerImages.length) % viewerImages.length;
+  imageZoom = 1;
+  updateImageViewer();
+}
+
+function changeImageZoom(step) {
+  imageZoom = Math.min(3, Math.max(0.5, imageZoom + step));
+  updateImageViewer();
+}
+
 document.querySelectorAll('[data-project]').forEach((btn) => {
   btn.addEventListener('click', () => {
     openModal(btn.getAttribute('data-project'));
   });
 });
 
-    modalCloseBtn.addEventListener('click', closeModal);
+viewerImages.forEach((image, index) => {
+  image.addEventListener('click', () => openImageViewer(index));
+  image.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openImageViewer(index);
+    }
+  });
+});
+
+imageViewerClose.addEventListener('click', closeImageViewer);
+document.getElementById('imageViewerPrev').addEventListener('click', () => moveImageViewer(-1));
+document.getElementById('imageViewerNext').addEventListener('click', () => moveImageViewer(1));
+document.getElementById('imageViewerZoomOut').addEventListener('click', () => changeImageZoom(-0.25));
+document.getElementById('imageViewerZoomIn').addEventListener('click', () => changeImageZoom(0.25));
+document.getElementById('imageViewerReset').addEventListener('click', () => {
+  imageZoom = 1;
+  updateImageViewer();
+});
+imageViewer.addEventListener('click', (event) => {
+  if (event.target === imageViewer || event.target.classList.contains('image-viewer-stage')) {
+    closeImageViewer();
+  }
+});
+
+modalCloseBtn.addEventListener('click', closeModal);
 modalBackdrop.addEventListener('click', (e) => {
   if (e.target === modalBackdrop) closeModal();
 });
 document.addEventListener('keydown', (e) => {
+  if (imageViewer.classList.contains('open')) {
+    if (e.key === 'Escape') closeImageViewer();
+    if (e.key === 'ArrowLeft') moveImageViewer(-1);
+    if (e.key === 'ArrowRight') moveImageViewer(1);
+    if (e.key === '+' || e.key === '=') changeImageZoom(0.25);
+    if (e.key === '-') changeImageZoom(-0.25);
+    return;
+  }
+
   if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) {
     closeModal();
   }
@@ -112,25 +212,6 @@ document.querySelectorAll('[data-social]').forEach((btn) => {
     const platform = btn.getAttribute('data-social');
     showToast(`Replace with your ${platform} profile URL in the HTML`);
   });
-});
-
-copyEmailBtn.addEventListener('click', () => {
-  const sampleEmail = 'shaikzahidhussain6@gmail.com';
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(sampleEmail).then(() => {
-      showToast(`Copied ${sampleEmail}`);
-    }).catch(() => {
-      showToast(`Update email in HTML (${sampleEmail})`);
-    });
-  } else {
-    const temp = document.createElement('textarea');
-    temp.value = sampleEmail;
-    document.body.appendChild(temp);
-    temp.select();
-    document.execCommand('copy');
-    document.body.removeChild(temp);
-    showToast(`Copied ${sampleEmail}`);
-  }
 });
 
 const sections = Array.from(document.querySelectorAll('section[id], footer[id]'));

@@ -406,6 +406,7 @@ body {
   height: 40px;
   object-fit: contain;
   display: block;
+  cursor: zoom-in;
 }
 
 .tech-label {
@@ -569,8 +570,9 @@ body {
 }
 
 .footer-thanks p {
-  color: var(--text-muted);
+  color: var(--text);
   font-size: 15.5px;
+  font-style: italic;
 }
 
 .toc-ticks {
@@ -709,6 +711,157 @@ body {
   gap: 6px;
 }
 
+.diagram-card svg,
+.diagram-card img {
+  cursor: zoom-in;
+}
+
+.diagram-card svg:focus-visible,
+.diagram-card img:focus-visible,
+.tech-logo:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 4px;
+}
+
+.image-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.94);
+  color: #ffffff;
+}
+
+.image-viewer.open {
+  display: flex;
+}
+
+.image-viewer-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 64px 80px 88px;
+}
+
+.image-viewer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-viewer-media {
+  display: block;
+  width: min(90vw, 1400px);
+  max-height: calc(100vh - 152px);
+  object-fit: contain;
+  transform-origin: center;
+  transition: transform 0.15s ease;
+}
+
+.image-viewer-media.image-viewer-logo {
+  width: min(50vw, 360px);
+  max-height: 50vh;
+}
+
+.image-viewer-close,
+.image-viewer-nav,
+.image-viewer-toolbar button {
+  border: 0;
+  color: #ffffff;
+  background: rgba(40, 40, 40, 0.88);
+  cursor: pointer;
+}
+
+.image-viewer-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 1;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.image-viewer-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 44px;
+  height: 56px;
+  border-radius: 8px;
+  font-size: 38px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.image-viewer-prev {
+  left: 20px;
+}
+
+.image-viewer-next {
+  right: 20px;
+}
+
+.image-viewer-close:hover,
+.image-viewer-nav:hover,
+.image-viewer-toolbar button:hover {
+  background: rgba(80, 80, 80, 0.95);
+}
+
+.image-viewer-toolbar {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: calc(100% - 32px);
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(25, 25, 25, 0.92);
+  transform: translateX(-50%);
+}
+
+.image-viewer-title {
+  overflow: hidden;
+  max-width: min(45vw, 420px);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.image-viewer-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.image-viewer-toolbar button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font: inherit;
+}
+
+#imageViewerZoomLevel {
+  min-width: 42px;
+  text-align: center;
+  font-size: 12px;
+}
+
+body.image-viewer-open {
+  overflow: hidden;
+}
+
 .toast {
   position: fixed;
   bottom: 24px;
@@ -787,6 +940,31 @@ body {
   .cert-badge {
     width: 64px;
     height: 64px;
+  }
+
+  .image-viewer-stage {
+    padding: 64px 16px 96px;
+  }
+
+  .image-viewer-media {
+    width: 92vw;
+    max-height: calc(100vh - 176px);
+  }
+
+  .image-viewer-prev {
+    left: 8px;
+  }
+
+  .image-viewer-next {
+    right: 8px;
+  }
+
+  .image-viewer-toolbar {
+    gap: 10px;
+  }
+
+  .image-viewer-title {
+    max-width: 36vw;
   }
 }
 
