@@ -8,9 +8,22 @@ const PROJECT_DATA = {
       <ul>
         <li><strong>Medallion Lakehouse:</strong> Ingested and processed <strong>1.5M+ raw records</strong> across 9 e-commerce datasets into Bronze, Silver, and Gold Delta tables.</li>
         <li><strong>Data Quality:</strong> Reduced geolocation data volume by <strong>98.1%</strong> and implemented quarantine protocols to isolate invalid records.</li>
-        <li><strong>Analytics Serving:</strong> Modeled Gold-layer tables (<strong>112K order facts, 99K customers</strong>) powering a Databricks AI/BI dashboard tracking <strong>$15.4M GMV</strong> and 96K delivered orders.</li>
+        <li><strong>Analytics Serving:</strong> Modeled Gold-layer tables (<strong>112K order items, 99K customers</strong>) powering a Databricks AI/BI dashboard tracking <strong>15.42M GMV</strong> and 96,470 delivered orders.</li>
       </ul>
       <p style="margin-top:14px;"><a href="https://github.com/Shaik-Zahid-Hussain/ecommerce-medallion-etl-databricks" target="_blank" rel="noopener noreferrer" class="notion-link">Open GitHub Repository &rarr;</a></p>
+    `
+  },
+  rag: {
+    kicker: 'Project Summary',
+    title: 'Async RAG Backend',
+    html: `
+      <p><strong>Tech Stack:</strong> Python, FastAPI, PostgreSQL with pgvector, Redis, Docker, Locust.</p>
+      <ul>
+        <li><strong>Backend:</strong> Ingests documents and answers questions using retrieved content.</li>
+        <li><strong>Retrieval:</strong> Combines vector and keyword search with Redis caching and rate limiting.</li>
+        <li><strong>Local benchmark:</strong> 304.39 requests per second, 200 concurrent users, 8,849 requests, zero failures and p95 latency of 760 ms in a 30-second Locust test. The run used a warm cache, local test providers and benchmark-only rate-limit settings; this is not production throughput.</li>
+      </ul>
+      <p style="margin-top:14px;"><a href="https://github.com/Shaik-Zahid-Hussain/High-Throughput-Async-RAG-Pipeline" target="_blank" rel="noopener noreferrer" class="notion-link">Open GitHub Repository &rarr;</a></p>
     `
   },
   telecom: {
@@ -20,9 +33,9 @@ const PROJECT_DATA = {
       <p><strong>Tech Stack:</strong> Databricks Workflows, PySpark, Delta Lake, Scikit-Learn, Meta Llama 3.1 8B Instruct.</p>
       <h4>Architecture Overview</h4>
       <ul>
-        <li><strong>Automated Pipeline:</strong> Orchestrated an end-to-end Ingestion → ML → GenAI workflow processing customer telemetry data.</li>
+        <li><strong>Automated Pipeline:</strong> Processed 7,043 sample customer records through a four-step Databricks workflow.</li>
         <li><strong>Churn Modeling:</strong> Trained a Random Forest classifier on Gold-layer ML tables achieving <strong>79.2% accuracy</strong> and <strong>0.836 ROC-AUC</strong>.</li>
-        <li><strong>GenAI Retention:</strong> Integrated Meta Llama 3.1 8B Instruct via Databricks <code>ai_query()</code> to generate tailored retention offers for high-risk customers.</li>
+        <li><strong>GenAI Retention:</strong> Integrated Meta Llama 3.1 8B Instruct via Databricks <code>ai_query()</code> to generate draft retention offers for high-risk customers in the sample dataset.</li>
       </ul>
       <p style="margin-top:14px;"><a href="https://github.com/Shaik-Zahid-Hussain/telecom-churn-genai-lakehouse" target="_blank" rel="noopener noreferrer" class="notion-link">Open GitHub Repository &rarr;</a></p>
     `
@@ -31,29 +44,29 @@ const PROJECT_DATA = {
     kicker: 'Notion Subpage · Project Summary',
     title: 'Purchase Pattern Analytics (Retail Data Analysis)',
     html: `
-      <p><strong>Tech Stack:</strong> Python (Pandas), SQL, RFM Segmentation, Power BI.</p>
+      <p><strong>Tech Stack:</strong> Python (Pandas), SQLite, SQL, Matplotlib, RFM segmentation.</p>
       <h4>Architecture Overview</h4>
       <ul>
-        <li><strong>Data Cleaning:</strong> Processed <strong>541K+ retail transactions</strong> (19K orders, 4K customers) and removed 24K invalid records (cancellations, zero prices, duplicates).</li>
-        <li><strong>RFM Segmentation:</strong> Identified <strong>775 Champion customers (17.9%)</strong> driving <strong>62.1% of total revenue</strong>.</li>
-        <li><strong>BI Reporting:</strong> Built a Power BI dashboard highlighting geographic revenue distribution (UK: 84.8%) to guide regional marketing.</li>
+        <li><strong>Data Cleaning:</strong> Processed <strong>541,909 retail transaction rows</strong> and removed 24,283 invalid rows, leaving 517,626 clean rows.</li>
+        <li><strong>RFM Segmentation:</strong> Identified <strong>775 Champion customers (17.9%)</strong> contributing <strong>62.1% of revenue from customers with known IDs</strong>.</li>
+        <li><strong>Visualization:</strong> Used Matplotlib to visualize purchase patterns and geographic revenue share (UK: 84.8%).</li>
       </ul>
       <p style="margin-top:14px;"><a href="https://github.com/Shaik-Zahid-Hussain/purchase-pattern-analytics" target="_blank" rel="noopener noreferrer" class="notion-link">Open GitHub Repository &rarr;</a></p>
     `
   },
   resume: {
     kicker: 'Resume Summary',
-    title: 'Shaik Zahid Hussain — Data Engineer',
+    title: 'Shaik Zahid Hussain — 2026 CSE Graduate',
     html: `
-      <p><strong>Location:</strong> Rayachoty, AP / Bangalore, Karnataka · <strong>Phone:</strong> +91 7569548494 · <strong>Email:</strong> <a href="mailto:shaikzahidhussain6@gmail.com" target="_blank" rel="noopener noreferrer" class="notion-link">shaikzahidhussain6@gmail.com</a></p>
+      <p><strong>Location:</strong> Bengaluru, Karnataka · <strong>Phone:</strong> +91 7569548494 · <strong>Email:</strong> <a href="mailto:shaikzahidhussain6@gmail.com" target="_blank" rel="noopener noreferrer" class="notion-link">shaikzahidhussain6@gmail.com</a></p>
       <h4>Experience</h4>
       <ul>
-        <li><strong>Data Engineer Intern · Weintern Pvt Ltd</strong> (July 2026 – September 2026): Built 5 daily PySpark/Databricks ETL pipelines (-40% prep time) and cut SQL query latency from 12s to 2s.</li>
-        <li><strong>Data Analyst Consultant Intern · Rubixe - AI Solutions Company</strong> (Dec 2025 – May 2026): Automated daily Python/SQL ingestion (3 hrs → 20 mins) and deployed 3+ Power BI dashboards (-60% reporting time).</li>
+        <li><strong>Data Engineer Intern · Weintern Pvt Ltd</strong> (July 2026 – September 2026): Built SQL and PySpark ETL pipelines in Databricks, improved reporting queries from 12s to 2s, and automated data preparation using Databricks Workflows.</li>
+        <li><strong>Data Analyst Intern · Rubixe - AI Solutions Company</strong> (Dec 2025 – May 2026): Cleaned and validated data with Python and SQL; created three Power BI dashboards to reduce manual reporting time by 60%.</li>
       </ul>
       <h4>Education</h4>
       <ul>
-        <li><strong>B.Tech in Computer Science &amp; Engineering (CSE)</strong> · Sri Sai Institute of Technology and Science (JNTUA), 2021–2026 (CGPA: 7.28).</li>
+        <li><strong>B.Tech in Computer Science &amp; Engineering (CSE)</strong> · Jawaharlal Nehru Technological University, Anantapur (JNTUA), Jan 2026 (CGPA: 7.28/10).</li>
       </ul>
     `
   }
